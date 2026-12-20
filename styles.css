@@ -32,3 +32,6 @@
 .cat-amount.over,.cat-amount.over .usd{color:var(--red)}
 .primary-btn:disabled{opacity:.4;cursor:not-allowed}
 .toast{white-space:normal;text-align:center;max-width:90vw}
+
+.brand-logo{width:28px;height:28px;border-radius:8px;display:block}
+.num-input{font-variant-numeric:tabular-nums}

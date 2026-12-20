@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101311">
-  <meta name="description" content="A private, offline-first personal budget tracker.">
-  <title>Pocket — Budget</title>
+  <meta name="description" content="PnS Finance: a private, offline-first personal finance tracker.">
+  <meta name="apple-mobile-web-app-title" content="PnS Finance">
+  <title>PnS Finance</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Pocket home"><span class="brand-mark">p.</span><span>pocket</span></a>
+      <a class="brand" href="#" aria-label="PnS Finance home"><img class="brand-logo" src="icon.svg" alt="" width="28" height="28"><span>PnS Finance</span></a>
       <div class="top-actions">
         <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
       </div>
@@ -59,7 +61,7 @@
     <form id="transactionForm" method="dialog">
       <div class="modal-head"><div><p class="eyebrow">RECORD ACTIVITY</p><h2 id="transactionTitle">New transaction</h2></div><button type="button" class="close-btn" data-close>×</button></div>
       <div class="type-switch"><button type="button" class="selected" data-type="expense">Expense</button><button type="button" data-type="income">Income</button></div>
-      <label><span class="amt-label">Amount</span><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><span class="amt-usd"></span></label>
+      <label><span class="amt-label">Amount</span><input name="amount" type="text" class="num-input" inputmode="numeric" autocomplete="off" placeholder="0 IRT" required><span class="amt-usd"></span></label>
       <label>Description<input name="description" maxlength="80" placeholder="e.g. Weekly groceries" required></label>
       <label id="transactionCategoryWrap">Category<select name="category" id="transactionCategory" required></select><span class="category-left" id="categoryLeft"></span></label>
       <label>Date<input name="date" type="date" required></label>
@@ -74,7 +76,7 @@
       <div class="modal-head"><div><p class="eyebrow">DISTRIBUTE YOUR MONEY</p><h2>Allocate funds</h2></div><button type="button" class="close-btn" data-close>×</button></div>
       <p class="form-hint">Move money from your unallocated pool into a category budget.</p>
       <label>Category<select name="category" id="allocateCategory" required></select></label>
-      <label><span class="amt-label">Amount</span><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><span class="amt-usd"></span></label>
+      <label><span class="amt-label">Amount</span><input name="amount" type="text" class="num-input" inputmode="numeric" autocomplete="off" placeholder="0 IRT" required><span class="amt-usd"></span></label>
       <p class="form-hint live-preview" id="poolHint"></p>
       <p class="form-hint live-preview" id="allocateCatPreview"></p>
       <button class="primary-btn" type="submit">Allocate money</button>
@@ -92,7 +94,7 @@
   <dialog id="settingsDialog" class="modal">
     <form id="settingsForm" method="dialog">
       <div class="modal-head"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><button type="button" class="close-btn" data-close>×</button></div>
-      <label>Conversion rate: IRT per 1 USD<input id="rateInput" type="number" min="1" step="any" inputmode="decimal" required></label>
+      <label>Conversion rate: IRT per 1 USD<input id="rateInput" type="text" class="num-input" data-decimal="1" inputmode="decimal" autocomplete="off" required></label>
       <p class="form-hint" id="ratePreview"></p>
       <p class="form-hint">All amounts are recorded in IRT. The rate is only used to show approximate USD equivalents, so changing it never alters recorded amounts.</p>
       <button class="primary-btn" type="submit">Save rate</button>
@@ -123,7 +125,7 @@
     <form id="reallocForm" method="dialog">
       <div class="modal-head"><div><p class="eyebrow">ADJUST BUDGET</p><h2 id="reallocTitle">Edit budget</h2></div><button type="button" class="close-btn" data-close>×</button></div>
       <p class="form-hint" id="reallocInfo"></p>
-      <label>New total budget (IRT)<input name="budget" type="number" min="0" step="1" inputmode="numeric" placeholder="0 IRT" required><span class="amt-usd" id="reallocUsd"></span></label>
+      <label>New total budget (IRT)<input name="budget" type="text" class="num-input" inputmode="numeric" autocomplete="off" placeholder="0 IRT" required><span class="amt-usd" id="reallocUsd"></span></label>
       <p class="form-hint live-preview" id="reallocPreview"></p>
       <button class="primary-btn" id="reallocSubmit" type="submit">Save budget</button>
     </form>
