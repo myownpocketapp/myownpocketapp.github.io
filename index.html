@@ -15,9 +15,7 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="Pocket home"><span class="brand-mark">p.</span><span>pocket</span></a>
       <div class="top-actions">
-        <button class="icon-btn" id="exportBtn" title="Export backup" aria-label="Export backup">↥</button>
-        <button class="icon-btn" id="importBtn" title="Import backup" aria-label="Import backup">↧</button>
-        <input id="importFile" type="file" accept="application/json" hidden>
+        <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
       </div>
     </header>
 
@@ -61,10 +59,11 @@
     <form id="transactionForm" method="dialog">
       <div class="modal-head"><div><p class="eyebrow">RECORD ACTIVITY</p><h2 id="transactionTitle">New transaction</h2></div><button type="button" class="close-btn" data-close>×</button></div>
       <div class="type-switch"><button type="button" class="selected" data-type="expense">Expense</button><button type="button" data-type="income">Income</button></div>
-      <label>Amount<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+      <label><span class="amt-label">Amount</span><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><span class="amt-usd"></span></label>
       <label>Description<input name="description" maxlength="80" placeholder="e.g. Weekly groceries" required></label>
-      <label id="transactionCategoryWrap">Category<select name="category" id="transactionCategory" required></select></label>
+      <label id="transactionCategoryWrap">Category<select name="category" id="transactionCategory" required></select><span class="category-left" id="categoryLeft"></span></label>
       <label>Date<input name="date" type="date" required></label>
+      <p class="form-hint live-preview" id="incomePreview"></p>
       <p class="form-hint" id="transactionHint">This amount will be deducted from the selected category.</p>
       <button class="primary-btn" type="submit">Save transaction</button>
     </form>
@@ -75,8 +74,9 @@
       <div class="modal-head"><div><p class="eyebrow">DISTRIBUTE YOUR MONEY</p><h2>Allocate funds</h2></div><button type="button" class="close-btn" data-close>×</button></div>
       <p class="form-hint">Move money from your unallocated pool into a category budget.</p>
       <label>Category<select name="category" id="allocateCategory" required></select></label>
-      <label>Amount<input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
-      <p class="form-hint" id="poolHint"></p>
+      <label><span class="amt-label">Amount</span><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required><span class="amt-usd"></span></label>
+      <p class="form-hint live-preview" id="poolHint"></p>
+      <p class="form-hint live-preview" id="allocateCatPreview"></p>
       <button class="primary-btn" type="submit">Allocate money</button>
     </form>
   </dialog>
@@ -89,6 +89,46 @@
       <button class="primary-btn" type="submit">Create category</button>
     </form>
   </dialog>
+  <dialog id="settingsDialog" class="modal">
+    <form id="settingsForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <label>Conversion rate: IRT per 1 USD<input id="rateInput" type="number" min="1" step="any" inputmode="decimal" required></label>
+      <p class="form-hint" id="ratePreview"></p>
+      <p class="form-hint">All amounts are recorded in IRT. The rate is only used to show approximate USD equivalents, so changing it never alters recorded amounts.</p>
+      <button class="primary-btn" type="submit">Save rate</button>
+    </form>
+    <div class="settings-section">
+      <p class="eyebrow">BACKUP</p>
+      <button type="button" class="secondary-btn" id="exportBtn">Export backup</button>
+      <button type="button" class="secondary-btn" id="importBtn">Import backup</button>
+      <input id="importFile" type="file" accept="application/json" hidden>
+    </div>
+    <div class="settings-section">
+      <p class="eyebrow">DANGER ZONE</p>
+      <p class="form-hint">Permanently deletes all transactions, budgets and categories stored on this device, and resets the conversion rate.</p>
+      <button type="button" class="danger-btn" id="deleteDataBtn">Delete all data…</button>
+    </div>
+  </dialog>
+
+  <dialog id="deleteDialog" class="modal">
+    <form id="deleteForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">THIS CANNOT BE UNDONE</p><h2>Delete all data?</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <p class="form-hint">Everything stored on this device will be erased. Type <strong>delete</strong> below to confirm.</p>
+      <label>Confirmation<input id="deleteConfirmInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="delete"></label>
+      <button class="danger-btn" id="confirmDeleteBtn" type="submit" disabled>Delete everything</button>
+      <button class="secondary-btn" type="button" data-close>Cancel</button>
+    </form>
+  </dialog>
+  <dialog id="reallocDialog" class="modal">
+    <form id="reallocForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">ADJUST BUDGET</p><h2 id="reallocTitle">Edit budget</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <p class="form-hint" id="reallocInfo"></p>
+      <label>New total budget (IRT)<input name="budget" type="number" min="0" step="1" inputmode="numeric" placeholder="0 IRT" required><span class="amt-usd" id="reallocUsd"></span></label>
+      <p class="form-hint live-preview" id="reallocPreview"></p>
+      <button class="primary-btn" id="reallocSubmit" type="submit">Save budget</button>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
